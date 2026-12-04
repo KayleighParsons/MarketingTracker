@@ -330,6 +330,7 @@
       .then(() => {
         document.getElementById('reqForm').style.display = 'none';
         document.getElementById('successState').style.display = 'block';
+        try { if (window.ZCUsage) ZCUsage.track("request_sent", title); } catch (e) {}
       })
       .catch(() => {
         btn.disabled = false;
@@ -353,5 +354,6 @@
     renderFileList();
   };
 </script>
+<script src="https://kayleighparsons.github.io/MarketingTracker/zc-usage.js" data-tool="job-request-form"></script>
 </body>
 </html>
